@@ -5,7 +5,7 @@ For this example, I will be importing Zenobia's Greataxe from Xenoblade Chronicl
 # Importing and Exporting the Model
 Begin by downloading [Blender 2.79](https://download.blender.org/release/Blender2.79/) and [AsteriskAmpersand's Mod3 Importer/Exporter](https://github.com/AsteriskAmpersand/Mod3-MHW-Importer).
 
-Import a MH:W .mod3 by clicking the File button in the top left, then hovering over Import, and then selecting MHW MOD3.
+Import a MHW .mod3 by clicking the File button in the top left, then hovering over Import, and then selecting MHW MOD3.
 ![](https://i.imgur.com/9Kccz8a.png)
 
 Once you have the MHW model imported, import your own model and adjust it to match the proportions of the model you are replacing (quick Blender shortcuts-- G to translate/move the model, R to rotate the model, S to scale the model, pressing any of them then pressing X, Y, or Z will lock that transformation to the aforementioned axis).
@@ -31,6 +31,8 @@ FAQ:
 # Setting up the Textures
 
 I will be using Photoshop for this guide, but it should not be too hard to follow along using the [Paint.net guide](https://github.com/Ezekial711/MonsterHunterWorldModding/wiki/Textures-with-Paint.NET).
+
+You will need to save your textures in .dds format, either through Paint.net, Photoshop, or Gimp. Additionally, Photoshop users will need to install a [plugin](https://software.intel.com/content/www/us/en/develop/articles/intel-texture-works-plugin.html) to be able to open and save .dds textures.
 
 Monster Hunter: World uses many different types of textures, but there are three main textures that almost every model has: BML, NM, and RMT.
 
@@ -61,3 +63,5 @@ Aside from these three main textures, there are several other types of textures:
 * CMM, or color mask maps - these are used for a variety of functions, but for weapons, show where a Gunlance should emit while on Wyvernfire cooldown, show the indicator for a Charge Blade's current phial charge on the model, and where to emit light based on the Kinsect type on an Insect Glaive. On these three models, CMM will often also act as an emission map on RGB, and the CMM control will be in the alpha channel. Often saved with either DXT1 or BC7, depending on need of transparency.
 * FM, or fur maps - these are used by the rendering engine to create a fur-like appearance in-game. The blue channel is the intensity of the fur effect on the area, while red and green are directional-controls.
 * XM - a similar map to RMT, this texture is effectively three in one. The red channel controls the application of specular film, which changes how light hits that portion of the model. The green channel controls the application of cube and panorama maps. The blue channel controls wave emission, with darker portions of the texture emitting first then gradually growing up to the white portions of the texture when wave emission is enabled.
+
+Once you have your textures saved, download [Jodo's Texture Converter](https://www.nexusmods.com/monsterhunterworld/mods/440) and drop all of your textures into it. There should now be an equivalent .tex for each .dds you selected.
