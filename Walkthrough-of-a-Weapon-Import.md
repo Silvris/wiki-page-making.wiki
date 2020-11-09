@@ -65,3 +65,41 @@ Aside from these three main textures, there are several other types of textures:
 * XM - a similar map to RMT, this texture is effectively three in one. The red channel controls the application of specular film, which changes how light hits that portion of the model. The green channel controls the application of cube and panorama maps. The blue channel controls wave emission, with darker portions of the texture emitting first then gradually growing up to the white portions of the texture when wave emission is enabled.
 
 Once you have your textures saved, download [Jodo's Texture Converter](https://www.nexusmods.com/monsterhunterworld/mods/440) and drop all of your textures into it. There should now be an equivalent .tex for each .dds you selected.
+
+# Materials and Folder Setup
+
+We're going to go ahead and set up our folders before working on the material, as there are some specifics that will save you some headache later.
+First, navigate to your installation of Monster Hunter: World. Then, should it not already be present, make a new folder named "nativePC". Inside that folder, make another folder named "wp". From there, you will need to make three more folders. First, one for the weapon type (in my case, "ham"). Inside that one, you need to make a folder for the specific weapon you are replacing ("ham031"), and then finally a "mod" folder within it.
+
+Now, go back to the weapon type folder. You'll want to make another folder. The name for this folder should relate to your mod (in my case, "ZenobiaGreataxe"). This is the folder that is going to house your textures, for reasons I'll discuss later.
+
+Copy your .mod3 into the "mod" folder you made earlier, and then copy your textures into your new texture folder. Then make a copy of the .mrl3 present in the original weapon's files and move it into the "mod" folder.
+
+Download AsteriskAmpersand's [Cras-T Material Editor](https://github.com/AsteriskAmpersand/Material-Editing/releases) and drag the .mrl3 into it. You will be met with a similar screen to this.
+
+![](https://i.imgur.com/m24KCDo.png)
+
+The first thing to talk about is the middle box. These are the actual **materials** present on the mrl3. The Library to the far left makes copies of materials within mrl3 that are added to it. You can then open one of these mrl3 and drag a material to your opened one to add it into your mrl3 (which I will be doing, since I will be using this weapon for another guide).
+
+The box to the left of the materials are the **resources**. They are the paths to the texture files that the mrl3 should load. This is why I recommended you make a separate folder for textures. By moving them out of the weapon folder, weapon mods can be easily moved from one weapon model to another. You can double-click on a resource to rename it, right-click to delete it or add new resources, and you can use the Global Replace to replace all instances of a line of text ("wp/ham/ham031/ham031_") with your own ("wp/ham/ZenobiaGreatAxe/ZenobiaGreataxe"). Right-clicking also gives you the option to repoint a resource, which gets into the next subject.
+
+The box to the right of the materials are the **resource bindings**. They define what texture should be used for what purpose. If you do not want a binding to be used, just bind it to a null texture (normally null_black, but certain bindings require special ones, such as null_RMT and null_NM).
+
+It is very important you **do not mess with the sampler bindings**. Doing so will often lead to the entire file being broken, requiring you to restart the process.
+
+The final major thing to talk about are the material parameters. There are two sets of parameters, the unknown parameters (on top) and the material paramters (on bottom). 
+
+The unknown parameters are not relevant very often, however they are capable of interesting things. The most notable use for them is the fifth parameter from the left on the top row. It controls the ability to use transparency from textures, set it to 7 for best results.
+
+The material parameters often directly influence the bindings in some way. Notable ones:
+* fEmissiveMapFactor_uiColor - controls both emission brightness and emission color (use ratios to figure out exact colors if needed)
+* fMetallic, fRoughness, fSpecular, fSubSurfaceBelnd, fTranslucency - controls whether to apply the aforementioned effects. Normally, keep the first 3 at 1 and the latter 2 at 0
+* fAnimEmitMin, fAnimEmitSpeed - the minimum value for animated emission (set to 1 by default, disabling it) and the speed of animated emission
+* fAnimEmitWave, bUseWaveEmit - the latter enables wave emission, which reads the blue channel of the XM to make a "moving" emission effect, fAnimEmitWave is a count of how many waves should be sent in one cycle
+* fFurParam_uiUNorm - a set of four parameters that affect the application of fur based on the FurMap and FurVelocityMap bindings
+* fFilmThickness, fFilmIOR - the former applies the specular film to the areas specified by the red channel of the XM, while the latter determines the index of reflection for the film, changing how it reflects light (normally represented by a change of color in that section).
+* fRefraction_uiSNorm - applies refraction to the model based on the green channel of the XM map and the Panorama map
+
+After you have made all of the changes you need, you are ready to save the mrl3. Press on the File button in the top left corner, and then hit Save. You are now ready to test your model in-game.
+
+![](https://i.imgur.com/rmKrDT6.jpg)
