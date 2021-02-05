@@ -5,6 +5,8 @@ For this example, I will be importing Zenobia's Greataxe from Xenoblade Chronicl
 # Importing and Exporting the Model
 Begin by downloading [Blender 2.79](https://download.blender.org/release/Blender2.79/) and [AsteriskAmpersand's Mod3 Importer/Exporter](https://github.com/AsteriskAmpersand/Mod3-MHW-Importer).
 
+Additionally, downloading [AsteriskAmpersand's Mod3 Toolbox](https://github.com/AsteriskAmpersand/MHW-Mod3-Toolbox) can ease certain aspects of the process.
+
 Import a MHW .mod3 by clicking the File button in the top left, then hovering over Import, and then selecting MHW MOD3.
 ![](https://i.imgur.com/9Kccz8a.png)
 
@@ -42,7 +44,7 @@ BML textures are your standard diffuse textures. They define the color of the mo
 
 NM textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. One thing to note about Monster Hunter: World's normal maps is that they are saved using BC5 compression, meaning they lack the blue channel commonly seen in other normal maps.
 
-![](https://i.imgur.com/zJOxOGY.png)
+![The normal map present in my textures vs. MHW normal map](https://i.imgur.com/zJOxOGY.png)
 
 RMT textures are effectively four textures in one.
 
@@ -56,7 +58,7 @@ The alpha channel of an RMT texture controls _subsurface scattering_, the effect
 
 RMT textures are often saved as DXT1, although textures using subsurface scattering will need to save with BC7 compression.
 
-![](https://i.imgur.com/dHsdTE3.png)
+![In Order: RGB, Roughness(R), Metallic(G), Translucency(B)](https://i.imgur.com/bxZmsX1.png)
 
 Aside from these three main textures, there are several other types of textures:
 * EM, or emission maps - these show where (and occasionally, how) a model should emit light. Saved with DXT1
@@ -87,13 +89,13 @@ The box to the right of the materials are the **resource bindings**. They define
 
 It is very important you **do not mess with the sampler bindings**. Doing so will often lead to the entire file being broken, requiring you to restart the process.
 
-The final major thing to talk about are the material parameters. There are two sets of parameters, the unknown parameters (on top) and the material paramters (on bottom). 
+The final major thing to talk about are the material parameters. There are two sets of parameters, the unknown parameters (on top) and the material parameters (on bottom). 
 
 The unknown parameters are not relevant very often, however they are capable of interesting things. The most notable use for them is the fifth parameter from the left on the top row. It controls the ability to use transparency from textures, set it to 7 for best results.
 
 The material parameters often directly influence the bindings in some way. Notable ones:
 * fEmissiveMapFactor_uiColor - controls both emission brightness and emission color (use ratios to figure out exact colors if needed)
-* fMetallic, fRoughness, fSpecular, fSubSurfaceBelnd, fTranslucency - controls whether to apply the aforementioned effects. Normally, keep the first 3 at 1 and the latter 2 at 0
+* fMetallic, fRoughness, fSpecular, fSubSurfaceBlend, fTranslucency - controls whether to apply the aforementioned effects. Normally, keep the first 3 at 1 and the latter 2 at 0
 * fAnimEmitMin, fAnimEmitSpeed - the minimum value for animated emission (set to 1 by default, disabling it) and the speed of animated emission
 * fAnimEmitWave, bUseWaveEmit - the latter enables wave emission, which reads the blue channel of the XM to make a "moving" emission effect, fAnimEmitWave is a count of how many waves should be sent in one cycle
 * fFurParam_uiUNorm - a set of four parameters that affect the application of fur based on the FurMap and FurVelocityMap bindings
