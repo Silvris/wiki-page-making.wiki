@@ -71,6 +71,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **KO/Status/Defense** - percent-based modifier for other aspects of the small monsters
 ## Spawn
 ![](https://i.imgur.com/GOVgyGZ.png)
+
 * **Global Monster Delay** - the amount of time (in minutes) between monster spawns
 * **Sequential Spawn Rules** - rules on how monsters spawn sequentially, main options are Force Spawn, Retarded/Delayed Spawn, and Spawn if map is empty
 * **Table Spawn Chances** - rules on how monsters should spawn randomly
@@ -78,6 +79,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Monster *x* Spawn Chance** - the chance for that monster to spawn 
 ## Icons
 ![](https://i.imgur.com/ngJRFPg.png)
+
 **NOTE: Most of the Icons section is unexplored**
 
 * **Area *x* Icon Value *y*** - Sets the icons that should show on Area *x* of the map
