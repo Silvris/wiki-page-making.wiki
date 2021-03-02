@@ -44,7 +44,8 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 
 ### Large Monster Slots
 ![](https://i.imgur.com/DJzblGi.png)
-**Most percent-based parameter bases can be found on the monster's page on [MHW Chronicles](https://mhw.poedb.tw/eng)
+
+**Most percent-based parameter bases can be found on the monster's page on [MHW Chronicles](https://mhw.poedb.tw/eng)**
 * **Monster** - the monster that should be spawned
 * **Sobj ID** - the .sobj the game should use to spawn the monster, dependent on the monster and stage
 * **Health** - the monster's health, represented as a percent of a base value
@@ -69,8 +70,19 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Attack** - percent-based modifier for the small monster's base attack
 * **KO/Status/Defense** - percent-based modifier for other aspects of the small monsters
 ## Spawn
-
+![](https://i.imgur.com/GOVgyGZ.png)
+* **Global Monster Delay** - the amount of time (in minutes) between monster spawns
+* **Sequential Spawn Rules** - rules on how monsters spawn sequentially, main options are Force Spawn, Retarded/Delayed Spawn, and Spawn if map is empty
+* **Table Spawn Chances** - rules on how monsters should spawn randomly
+* **Monster 6/7 Decider** - percentage for whether monster 6 or monster 7 should spawn randomly
+* **Monster *x* Spawn Chance** - the chance for that monster to spawn 
 ## Icons
+![](https://i.imgur.com/ngJRFPg.png)
+**NOTE: Most of the Icons section is unexplored**
+
+* **Area *x* Icon Value *y*** - Sets the icons that should show on Area *x* of the map
+* **Small Monster Icon *x*** - Sets the Small Monster icons underneath the map on the quest menu
+
 
 ## Arena
 ![](https://i.imgur.com/pw1ZqnH.png)
