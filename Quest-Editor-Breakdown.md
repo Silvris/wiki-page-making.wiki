@@ -50,7 +50,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Sobj ID** - the .sobj the game should use to spawn the monster, dependent on the monster and stage
 * **Health** - the monster's health, represented as a percent of a base value
 * **Attack** - applies a percent-based modifier to the monster's attack
-* **Defense** - while it is called defense, it is more of a damage modifier. Higher values, more damage done to the monster.
+* **Defense** - while it is called defense, it is more of a player damage modifier. Higher values, more damage done to the monster.
 * **HP/Attack Roll** - determines the range of variation of a monster's HP/Attack (aka value of 2 on base 150 means 148/149/150/151/152)
 * **Size** - percent-based size modifier applied to the base size from the size table
 * **Size Table** - entry of the size table to use
