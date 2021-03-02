@@ -14,7 +14,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Multiplayer Modifier** - the index of the specific multiplayer scaling for the quest to use, a full table can be found in the MHW Modding Discord datamines channel
 * **Quest Timer** - the amount of minutes the quest should last
 * **Reward Money** - the amount of zenny rewarded to a player after completing a quest (without carts)
-* **Faint Penalty** - the amount of zenny subtracted from the reward money on a cart (for number of carts, divide reward by faint)
+* **Faint Penalty** - the amount of zenny subtracted from the reward money on a cart (for number of carts, divide reward by penalty)
 * **HR Requirement** - the minimum HR/MR required to take the quest, goes until around MR100 (but only labeled to MR 24)
 * **Background Music** - enables certain background music on certain maps (the Arenas)
 * **Quest Type** - the quest type of the quest (Hunt/Slay/Capture/Gather)
@@ -22,7 +22,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Reward Rem ID** - the ID of the .rem used to decide quest rewards
 * **Supply Rem ID** - the ID of the .rem used to deliver supply items to players
 * **Map Toggle** - this is still unknown, but was given this name a long time ago
-* **Arch-Tempered Quest** - marks the quest as an Arch-Tempered quest, only causes two effects (the orange border around the icons, and the stronger metallic effect on tempered monsters)
+* **Arch-Tempered Quest** - marks the quest as an Arch-Tempered quest, only causes three effects (the orange border around the icons, the stronger metallic effect on tempered monsters, and specific AI changes for specific monsters)
 * **Number of Players** - sets the max number of players for the quest
 * **Pre-selected Gear** - states that the game should look for a file to define the gear to use in the quest
 * **Sub1 Reward Rem** - the ID of the .rem used to decide rewards for completing sub-objective 1, generally unused
