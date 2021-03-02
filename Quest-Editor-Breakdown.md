@@ -31,11 +31,53 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Icons** - the icons that appear above the description when viewing at the quest board
 
 ## Objectives
+![](https://i.imgur.com/MaZz2VW.png)
+* **Multi Objectives Quest** - whether the quest should have one main objective or two (note: 3+ monster quests only use 1)
+* **Objective Type:** - the type of quest (Hunt, Slay, Capture, Gathering, Multi-Monster/Slay All)
+* **Multi-Monster** - whether the objective is a multi-monster objective
+* **Objective ID:** - the specific target of the quest, list will change whether the target is a monster or an item
+* **Amount** - the amount of monsters to be hunted/items to be delivered
+
+**NOTE: The sub-objectives are mostly unexplored and generally unused**
 
 ## Monsters
 
+### Large Monster Slots
+![](https://i.imgur.com/DJzblGi.png)
+**Most percent-based parameter bases can be found on the monster's page on [MHW Chronicles](https://mhw.poedb.tw/eng)
+* **Monster** - the monster that should be spawned
+* **Sobj ID** - the .sobj the game should use to spawn the monster, dependent on the monster and stage
+* **Health** - the monster's health, represented as a percent of a base value
+* **Attack** - applies a percent-based modifier to the monster's attack
+* **Defense** - while it is called defense, it is more of a damage modifier. Higher values, more damage done to the monster.
+* **HP/Attack Roll** - determines the range of variation of a monster's HP/Attack (aka value of 2 on base 150 means 148/149/150/151/152)
+* **Size** - percent-based size modifier applied to the base size from the size table
+* **Size Table** - entry of the size table to use
+* **Part HP** - percent-based modifier for monster part HP
+* **Base Status** - percent-based modifier for the initial resistance to status effects
+* **Status Buildup** - percent-based modifier for the added resistance to status effects after being inflicted with one
+* **Base Stun** - percent-based modifier for the initial stun threshold
+* **Base Exhaust** - percent-based modifier for the initial exhaust threshold
+* **Base Mount** - percent-based modifier for the initial mount threshold
+* **(Arch-)Tempered** - whether the monster should be considered tempered/arch-tempered (this does not affect stats at all)
+
+### Small Monsters
+![](https://i.imgur.com/ZCc5nG6.png)
+
+* **Sobj ID** - which *.sobjl* the game should load for the map, which loads in all small monsters
+* **Health** - percent-based modifier for the small monster's base health
+* **Attack** - percent-based modifier for the small monster's base attack
+* **KO/Status/Defense** - percent-based modifier for other aspects of the small monsters
 ## Spawn
 
 ## Icons
 
 ## Arena
+![](https://i.imgur.com/pw1ZqnH.png)
+* **Set ID** - the .aeq file to be used if Pre-Selected Gear is chosen on an Arena Quest
+* **Rank A Timer** - the amount of time in seconds needed to get a Rank A on the Arena quest
+* **Rank B Timer** - the amount of time in seconds needed to get a Rank B on the Arena quest
+* **Rank C Timer** - the amount of time in seconds needed to get a Rank C on the Arena quest
+* **Fence Switch** - enable/disable the fence in the arena
+* **Fence Cooldown** - how long one must wait after the fence goes down to bring it back up
+* **Fence Uptime** - how long the fence stays up
