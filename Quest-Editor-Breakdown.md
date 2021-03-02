@@ -11,7 +11,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Player Spawn** - set of options for influencing player spawn, including disabling drunk bird
 * **Time Cycle** - either forces a specific time or matches what is currently in game
 * **Weather Condition** - allows for specific weather, mostly unexplored
-* **Multiplayer Modifier** - the index of the specific multiplayer scaling for the quest to use, a full table can be found in the MHW Modding Discord datamines channel
+* **Multiplayer Modifier** - the index of the specific multiplayer scaling for the quest to use from the em_difficulty.dtt_dif file, a full table can be found in the MHW Modding Discord datamines channel
 * **Quest Timer** - the amount of minutes the quest should last
 * **Reward Money** - the amount of zenny rewarded to a player after completing a quest (without carts)
 * **Faint Penalty** - the amount of zenny subtracted from the reward money on a cart (for number of carts, divide reward by penalty)
@@ -52,7 +52,7 @@ This is a full breakdown of every value within Aradi147's Custom Quest Editor th
 * **Attack** - applies a percent-based modifier to the monster's attack
 * **Defense** - while it is called defense, it is more of a player damage modifier. Higher values, more damage done to the monster.
 * **HP/Attack Roll** - determines the range of variation of a monster's HP/Attack (aka value of 2 on base 150 means 148/149/150/151/152)
-* **Size** - percent-based size modifier applied to the base size from the size table
+* **Size** - percent-based size modifier applied to the base size from the size table, the "dtt_rsz" file
 * **Size Table** - entry of the size table to use
 * **Part HP** - percent-based modifier for monster part HP
 * **Base Status** - percent-based modifier for the initial resistance to status effects
