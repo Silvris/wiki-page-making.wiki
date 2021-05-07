@@ -2,6 +2,8 @@ After extracting all contents from the zip and opening the program, you'll be sh
 
 ![](https://i.imgur.com/fnEQkWh.png)
 
+To access game-specific editors (such as EPVSP Editor), change the mode at the top of the screen to the specific game. Doing so will also give the BNK Editor and PCK Editor proper file filters for import/export, among other things.
+
 To access the options menu, click on the options button at the top of the screen.
 
 ![](https://i.imgur.com/nKdqhi5.png)
