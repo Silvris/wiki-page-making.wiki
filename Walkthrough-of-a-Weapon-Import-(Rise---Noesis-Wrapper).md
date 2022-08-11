@@ -1,18 +1,21 @@
 This page will walk through the entire process of porting a pre-existing weapon model into Monster Hunter Rise. This guide does _not_ go through the processes of creating a model or creating textures, only utilizing pre-existing assets to import into Monster Hunter Rise.
 
-For this example, I will be importing the Gaoren Cleaver from Monster Hunter Online. Credits go to **NackDN** for extracting the model and textures from the game.
+For this example, I will be importing the Gaoren Cleaver from Monster Hunter Online. Credits go to **NackDN** for extracting the model and textures from the game and further credits can be found [here](https://docs.google.com/document/d/1vzqraZ0qZboOCJJLqvnFOvZqNA__KQN_sWF7LT40hhY/edit#heading=h.rpchm0vq3die).
 
 # Importing and Exporting the Model
-Begin by downloading [Blender 2.93 LTS](https://www.blender.org/download/lts/2-93/) and [NSACloud's RE-Mesh Blender Wrapper](https://github.com/NSACloud/Blender-RE-Mesh-Noesis-Wrapper), following the instructions on the page to install it and its requirements.
+Begin by downloading [Blender 2.93 LTS](https://www.blender.org/download/lts/2-93/) and [NSACloud's RE-Mesh Blender Wrapper](https://github.com/NSACloud/Blender-RE-Mesh-Noesis-Wrapper), following the instructions on the page to install it and its requirements. Other versions of Blender released since 2.93 can work, but you will need to install the proper FBX patch for that version.
 
-Import a MHR .mod3 by clicking the File button in the top left, then hovering over Import, and then selecting MHW MOD3.
+Import a MHR .mesh by clicking the File button in the top left, then hovering over Import, and then selecting RE Mesh.
 ![](https://i.imgur.com/9Kccz8a.png)
 
 Once you have the MHR model imported, import your own model and adjust it to match the proportions of the model you are replacing (quick Blender shortcuts-- G to translate/move the model, R to rotate the model, S to scale the model, pressing any of them then pressing X, Y, or Z will lock that transformation to the aforementioned axis).
 ![](https://i.imgur.com/T3AU2Ap.png)
 
-Now, you will need to give the model weights. Aside from Switch Axe and Charge Blade, weapon weighting is rather simple, as it is weighted only to one bone. To quickly weight a model, go into Weight Painting mode, select Weight Gradient from the menu on the left side of the screen, and then just begin a gradient in the direction away from your model. This will give the whole model the maximum value for your weight as it is set on the side menu (defaults to 1.0).
+Now, you will need to give the model weights. Aside from Switch Axe and Charge Blade, weapon weighting is often simple, as it is generally weighted only to one bone. To quickly weight a model, go into Weight Painting mode, select Weight Gradient from the menu on the left side of the screen, and then just begin a gradient in the direction away from your model. This will give the whole model the maximum value for your weight as it is set on the side menu (defaults to 1.0).
 ![](https://i.imgur.com/cQrl9j5.png)
+
+Now, you will want to rename your mesh to the same name as the Rise mesh, and then delete the Rise mesh (but not the armature!). After that, you will need to parent your mesh to the Rise armature by selecting your mesh, then selecting the Rise armature while holding Control, and pressing Control+P and selecting "Armature Deform".
+
 At this point, the model is ready for exporting.
 
 
@@ -25,13 +28,13 @@ I will be using Photoshop for this guide, but it should not be too hard to follo
 
 You will need to save your textures in .dds format, either through Paint.net, Photoshop, or Gimp. Additionally, Photoshop users will need to install a [plugin](https://software.intel.com/content/www/us/en/develop/articles/intel-texture-works-plugin.html) to be able to open and save .dds textures.
 
-Monster Hunter: World uses many different types of textures, but there are three main textures that almost every model has: BML, NM, and RMT.
+Monster Hunter Rise uses many different types of textures, but there are three main textures that almost every model has: ALBD and NRMR/NRRT.
 
-BML textures are your standard diffuse textures. They define the color of the model, as well as transparency. This is the diffuse of the model I am importing. Most BML are saved as BC7 textures, as they have the widest range of transparency among the compression types.
+ALBD textures are your standard diffuse textures, with dielectric attached. They define the color of the model, while dielectric acts as an inverse metallic in this s This is the diffuse of the model I am importing. All (non-Switch) ALBD are saved as BC7 textures, as they have the widest range of transparency among the compression types.
 
 ![](https://i.imgur.com/IQLPSMs.png)
 
-NM textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. One thing to note about Monster Hunter: World's normal maps is that they are saved using BC5 compression, meaning they lack the blue channel commonly seen in other normal maps.
+NRMR textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. One thing to note about Monster Hunter: World's normal maps is that they are saved using BC5 compression, meaning they lack the blue channel commonly seen in other normal maps.
 
 ![The normal map present in my textures vs. MHW normal map](https://i.imgur.com/zJOxOGY.png)
 
