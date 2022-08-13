@@ -6,15 +6,16 @@ For this example, I will be importing the Gaoren Cleaver from Monster Hunter Onl
 Begin by downloading [Blender 2.93 LTS](https://www.blender.org/download/lts/2-93/) and [NSACloud's RE-Mesh Blender Wrapper](https://github.com/NSACloud/Blender-RE-Mesh-Noesis-Wrapper), following the instructions on the page to install it and its requirements. Other versions of Blender released since 2.93 can work, but you will need to install the proper FBX patch for that version.
 
 Import a MHR .mesh by clicking the File button in the top left, then hovering over Import, and then selecting RE Mesh.
-![](https://i.imgur.com/9Kccz8a.png)
+![](https://i.imgur.com/noupcBF.png)
 
 Once you have the MHR model imported, import your own model and adjust it to match the proportions of the model you are replacing (quick Blender shortcuts-- G to translate/move the model, R to rotate the model, S to scale the model, pressing any of them then pressing X, Y, or Z will lock that transformation to the aforementioned axis).
-![](https://i.imgur.com/T3AU2Ap.png)
+![](https://i.imgur.com/zn2ZUMt.png)
 
 Now, you will need to give the model weights. Aside from Switch Axe and Charge Blade, weapon weighting is often simple, as it is generally weighted only to one bone. To quickly weight a model, go into Weight Painting mode, select Weight Gradient from the menu on the left side of the screen, and then just begin a gradient in the direction away from your model. This will give the whole model the maximum value for your weight as it is set on the side menu (defaults to 1.0).
-![](https://i.imgur.com/cQrl9j5.png)
+![](https://i.imgur.com/Jc7r2td.png)
 
 Now, you will want to rename your mesh to the same name as the Rise mesh, and then delete the Rise mesh (but not the armature!). After that, you will need to parent your mesh to the Rise armature by selecting your mesh, then selecting the Rise armature while holding Control, and pressing Control+P and selecting "Armature Deform".
+![](https://i.imgur.com/cuHsspp.png)
 
 At this point, the model is ready for exporting.
 
@@ -28,44 +29,39 @@ I will be using Photoshop for this guide, but it should not be too hard to follo
 
 You will need to save your textures in .dds format, either through Paint.net, Photoshop, or Gimp. Additionally, Photoshop users will need to install a [plugin](https://software.intel.com/content/www/us/en/develop/articles/intel-texture-works-plugin.html) to be able to open and save .dds textures.
 
-Monster Hunter Rise uses many different types of textures, but there are three main textures that almost every model has: ALBD and NRMR/NRRT.
+Monster Hunter Rise uses many different types of textures, but there are two main textures that almost every model has: ALBD and NRMR/NRRT.
 
-ALBD textures are your standard diffuse textures, with dielectric attached. They define the color of the model, while dielectric acts as an inverse metallic in this s This is the diffuse of the model I am importing. All (non-Switch) ALBD are saved as BC7 textures, as they have the widest range of transparency among the compression types.
+ALBD textures are your standard diffuse textures, with dielectric attached. They define the color of the model, while dielectric acts as the inverse of metallic in this game where higher values will lead to less metallic. This is the diffuse of the model I am importing. All (non-Switch) ALBD are saved as BC7 textures, as they have the widest range of transparency among the compression types.
 
 ![](https://i.imgur.com/IQLPSMs.png)
 
-NRMR textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. One thing to note about Monster Hunter: World's normal maps is that they are saved using BC5 compression, meaning they lack the blue channel commonly seen in other normal maps.
+NRMR textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. NRMR uses a standard 3-channel normal map, while the alpha channel contains the roughness map which controls whether it should be shiny or matte. The higher the value is in the roughness map, the more matte the section becomes. 
 
-![The normal map present in my textures vs. MHW normal map](https://i.imgur.com/zJOxOGY.png)
+NRRT are a variation on NRMR which feature an alternate channel layout. Red becomes the roughness map, green holds the Y-channel of the normal map, and the alpha channel holds the X-channel of the normal map. Blue stores translucency information where higher values will allow light to pass through the model, while lower values will block light. The Z-channel information goes unused within NRRT, as the game will auto-calculate this from the X and Y channels.
 
-RMT textures are effectively four textures in one.
+Whether or not a material uses NRMR or NRRT can be adjusted within the material parameters, discussed further below.
 
-The red channel controls the _roughness_ of the model, like whether it should be shiny or matte. The higher the value is in the roughness map, the more matte the section becomes.
+![NRMR and NRRT examples.](https://i.imgur.com/zJOxOGY.png)
 
-The green channel controls the _metallicness_ of the model. Higher values = more metallic. It should be noted that models with high metallic will often darken in color, and that full 255 metallic will cause issues with the game's rendering engine, a range around 190 to 220 is recommended.
+Aside from these two main textures, there are several other types of textures:
+* ALP, or alpha maps - these are grayscale textures that handle transparency for meshes, although transparency flags must be enabled on the material for it to work properly
+* EMI/DEMI, or emission maps - these show where (and occasionally, how) a model should emit light. It should be noted that in order for emission to fade in and out, an alpha channel with a pattern (usually a simple black-to-white-to-black gradient) must be present on the EMI. Usually saved with BC7
+* WEMI/SEM, or weapon emission maps - for weapons only, these show where a Long Sword should apply spirit level colors, show where a Gunlance should emit while on Wyvernfire cooldown, show the indicator for a Charge Blade's current phial charge on the model, and where to emit light based on the Kinsect type on an Insect Glaive. On these three models, WEMI will often also act as an emission map on RGB, and the WEMI control will be in the alpha channel (this can also be adjusted within material parameters). Often saved with BC7
+* FVM, or fur maps - these are used by the rendering engine to create a fur-like appearance in-game. The blue channel is the intensity of the fur effect on the area, while red and green are directional-controls.
+* FX - this texture is effectively three in one. The red channel controls the application of specular film, which changes how light hits that portion of the model. The green channel controls the application of cubemaps and panorama maps. The blue channel controls wave emission, with darker portions of the texture emitting first then gradually growing up to the white portions of the texture when wave emission is enabled.
+* HDR - this is a cubemap, a texture consisting of 6 smaller textures that form a box in order to reflect those images off of the mesh.
+* CMM - present only on Rampage weapons, these control the pigmentation of those weapons.
 
-The blue channel controls _translucency_ of the model. Higher values will allow light to pass through the model, while lower values will block light.
-
-The alpha channel of an RMT texture controls _subsurface scattering_, the effect where light enters a translucent (though not required for MHW) substance (most often skin) and exits the substance at a different point than it entered. Using it gives a soft tone to where light passes through the model, unlike translucency.
-
-RMT textures are often saved as DXT1, although textures using subsurface scattering will need to save with BC7 compression.
-
-![In Order: RGB, Roughness(R), Metallic(G), Translucency(B)](https://i.imgur.com/bxZmsX1.png)
-
-Aside from these three main textures, there are several other types of textures:
-* EMI, or emission maps - these show where (and occasionally, how) a model should emit light. Saved with DXT1
-* CMM, or color mask maps - these are used for a variety of functions, but for weapons, show where a Gunlance should emit while on Wyvernfire cooldown, show the indicator for a Charge Blade's current phial charge on the model, and where to emit light based on the Kinsect type on an Insect Glaive. On these three models, CMM will often also act as an emission map on RGB, and the CMM control will be in the alpha channel. Often saved with either DXT1 or BC7, depending on need of transparency.
-* FM, or fur maps - these are used by the rendering engine to create a fur-like appearance in-game. The blue channel is the intensity of the fur effect on the area, while red and green are directional-controls.
-* XM - a similar map to RMT, this texture is effectively three in one. The red channel controls the application of specular film, which changes how light hits that portion of the model. The green channel controls the application of cube and panorama maps. The blue channel controls wave emission, with darker portions of the texture emitting first then gradually growing up to the white portions of the texture when wave emission is enabled.
-
-Once you have your textures saved, download [Jodo's Texture Converter](https://www.nexusmods.com/monsterhunterworld/mods/440) and drop all of your textures into it. There should now be an equivalent .tex for each .dds you selected.
+Once you have your textures saved, download [MHR Tex Chopper](https://github.com/AsteriskAmpersand/MHR_Tex_Chopper/releases) and drop all of your textures into it. There should now be an equivalent .tex for each .dds you selected. Make sure to add the appropriate extension to each file (for Rise, .28)
 
 # Materials and Folder Setup
 
-We're going to go ahead and set up our folders before working on the material, as there are some specifics that will save you some headache later.
-First, navigate to your installation of Monster Hunter: World. Then, should it not already be present, make a new folder named "nativePC". Inside that folder, make another folder named "wp". From there, you will need to make three more folders. First, one for the weapon type (in my case, "ham"). Inside that one, you need to make a folder for the specific weapon you are replacing ("ham031"), and then finally a "mod" folder within it.
+While working on the mod itself, I would recommend the use of the [FirstNatives plugin](https://www.nexusmods.com/monsterhunterrise/mods/848) in order to rapidly prototype changes without having to close the game.
 
-Now, go back to the weapon type folder. You'll want to make another folder. The name for this folder should relate to your mod (in my case, "ZenobiaGreataxe"). This is the folder that is going to house your textures, for reasons I'll discuss later.
+We're going to go ahead and set up our folders before working on the material, as there are some specifics that will save you some headache later.
+First, navigate to your mod directory. Then, should it not already be present, make a new folder named "natives". Inside that folder, make another folder named "stm". From there, you will need to make three more folders. First, one for all weapons ("weapon"), then inside it one for the weapon type (in my case, "GreatSword"). Finally inside that one, you need to make a folder for the specific weapon you are replacing ("G_Swd056").
+
+Now, go back to the weapon type folder. You'll want to make another folder. The name for this folder should relate to your mod (in my case, "GaorenCleaver"). This is the folder that is going to house your textures, for reasons I'll discuss later.
 
 Copy your .mod3 into the "mod" folder you made earlier, and then copy your textures into your new texture folder. Then make a copy of the .mrl3 present in the original weapon's files and move it into the "mod" folder.
 
