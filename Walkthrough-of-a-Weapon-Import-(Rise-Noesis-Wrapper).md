@@ -33,7 +33,7 @@ Monster Hunter Rise uses many different types of textures, but there are two mai
 
 ALBD textures are your standard diffuse textures, with dielectric attached. They define the color of the model, while dielectric acts as the inverse of metallic in this game where higher values will lead to less metallic. This is the diffuse of the model I am importing. All (non-Switch) ALBD are saved as BC7 textures, as they have the widest range of transparency among the compression types.
 
-![](https://i.imgur.com/YsQ2NRR.png)
+![](https://i.imgur.com/dzzjFc8.png)
 
 NRMR textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. NRMR uses a standard 3-channel normal map, while the alpha channel contains the roughness map which controls whether it should be shiny or matte. The higher the value is in the roughness map, the more matte the section becomes. 
 
@@ -97,4 +97,4 @@ The material parameters often directly influence the bindings in some way. Notab
 
 After you have made all of the changes you need, you are ready to save the mdf2. Press on the File button in the top left corner, and then hit Save. You are now ready to test your model in-game.
 
-![](https://i.imgur.com/rmKrDT6.jpg)
+![](https://i.imgur.com/3i1H2w7.jpg)
