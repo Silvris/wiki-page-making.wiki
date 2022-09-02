@@ -33,15 +33,17 @@ Monster Hunter Rise uses many different types of textures, but there are two mai
 
 ALBD textures are your standard diffuse textures, with dielectric attached. They define the color of the model, while dielectric acts as the inverse of metallic in this game where higher values will lead to less metallic. This is the diffuse of the model I am importing. All (non-Switch) ALBD are saved as BC7 textures, as they have the widest range of transparency among the compression types.
 
-![](https://i.imgur.com/IQLPSMs.png)
+![](https://i.imgur.com/YsQ2NRR.png)
 
 NRMR textures are your normal maps. They describe the surface of the model, in a way that doesn't require editing the model itself. NRMR uses a standard 3-channel normal map, while the alpha channel contains the roughness map which controls whether it should be shiny or matte. The higher the value is in the roughness map, the more matte the section becomes. 
+
+![NRMR example](https://i.imgur.com/ri24svn.png)
 
 NRRT are a variation on NRMR which feature an alternate channel layout. Red becomes the roughness map, green holds the Y-channel of the normal map, and the alpha channel holds the X-channel of the normal map. Blue stores translucency information where higher values will allow light to pass through the model, while lower values will block light. The Z-channel information goes unused within NRRT, as the game will auto-calculate this from the X and Y channels.
 
 Whether or not a material uses NRMR or NRRT can be adjusted within the material parameters, discussed further below.
 
-![NRMR and NRRT examples.](https://i.imgur.com/zJOxOGY.png)
+![NRRT example](https://i.imgur.com/u07gnLr.png)
 
 Aside from these two main textures, there are several other types of textures:
 * ALP, or alpha maps - these are grayscale textures that handle transparency for meshes, although transparency flags must be enabled on the material for it to work properly
@@ -63,33 +65,36 @@ First, navigate to your mod directory. Then, should it not already be present, m
 
 Now, go back to the weapon type folder. You'll want to make another folder. The name for this folder should relate to your mod (in my case, "GaorenCleaver"). This is the folder that is going to house your textures, for reasons I'll discuss later.
 
-Copy your .mod3 into the "mod" folder you made earlier, and then copy your textures into your new texture folder. Then make a copy of the .mrl3 present in the original weapon's files and move it into the "mod" folder.
+Copy your .mesh into the specific weapon folder you made earlier, and then copy your textures into your new texture folder. Then make a copy of the .mdf2 present in the original weapon's files and move it into the specific weapon folder.
 
-Download AsteriskAmpersand's [Cras-T Material Editor](https://github.com/AsteriskAmpersand/Material-Editing/releases) and drag the .mrl3 into it. You will be met with a similar screen to this.
+Download Silvris's [MDF Manager](https://github.com/Silvris/MDF-Manager/releases) and drag the .mdf2 into it. You will be met with a similar screen to this.
 
-![](https://i.imgur.com/m24KCDo.png)
+![](https://i.imgur.com/2G3AdPj.png)
 
-The first thing to talk about is the middle box. These are the actual **materials** present on the mrl3. The Library to the far left makes copies of materials within mrl3 that are added to it. You can then open one of these mrl3 and drag a material to your opened one to add it into your mrl3 (which I will be doing, since I will be using this weapon for another guide).
+The first thing to talk about is the left box with the arrows. These are the actual **materials** present on the mdf2. The Library to the far left makes copies of materials within mdf2 that are added to it. You can then open one of these mdf2 and drag a material to your opened one to add it into your mdf2. **Important: the number of materials within your mdf2 must match the number of materials present within your mesh, otherwise the game will refuse to read the materials.** Materials can be reorganized by selecting the material in the box, then clicking the arrows to move it up or down. Right-clicking on a material will give you the option to remove that material.
 
-The box to the left of the materials are the **resources**. They are the paths to the texture files that the mrl3 should load. This is why I recommended you make a separate folder for textures. By moving them out of the weapon folder, weapon mods can be easily moved from one weapon model to another. You can double-click on a resource to rename it, right-click to delete it or add new resources, and you can use the Global Replace to replace all instances of a line of text ("wp/ham/ham031/ham031_") with your own ("wp/ham/ZenobiaGreatAxe/ZenobiaGreataxe"). Right-clicking also gives you the option to repoint a resource, which gets into the next subject.
+The box to the right of the materials are the **resource bindings**. They define what texture should be used for what purpose. If you do not want a binding to be used, just bind it to a null texture (normally null_black, but certain bindings require special ones, such as null_gray and null_NRMR).
 
-The box to the right of the materials are the **resource bindings**. They define what texture should be used for what purpose. If you do not want a binding to be used, just bind it to a null texture (normally null_black, but certain bindings require special ones, such as null_RMT and null_NM).
+To the right of the resource bindings are the actual path bound to each resource binding. By changing this, you change where the game should look for the textures for your model. This is why I recommended you make a separate folder for textures. By moving them out of the weapon folder, weapon mods can be easily moved from one weapon model to another.
 
-It is very important you **do not mess with the sampler bindings**. Doing so will often lead to the entire file being broken, requiring you to restart the process.
+The final major thing to talk about are the material parameters and flags. The material flags are in the center while the material parameters are on bottom. 
 
-The final major thing to talk about are the material parameters. There are two sets of parameters, the unknown parameters (on top) and the material parameters (on bottom). 
-
-The unknown parameters are not relevant very often, however they are capable of interesting things. The most notable use for them is the fifth parameter from the left on the top row. It controls the ability to use transparency from textures, set it to 7 for best results.
+The material flags include things such as the name of the material, which mmtr the material is utilizing, the shading type, and a set of bitflags that enable or disable certain things. The most important flags are as follows:
+* EmissiveUsed - enables the use of emission (should almost always be on)
+* BaseAlphaTestEnable - enables the use of alpha masks for transparency
+* BaseTwoSideEnable - disables backface culling
+* SSSProfileUsed - likely enables subsurface scattering, untested
 
 The material parameters often directly influence the bindings in some way. Notable ones:
-* fEmissiveMapFactor_uiColor - controls both emission brightness and emission color (use ratios to figure out exact colors if needed)
-* fMetallic, fRoughness, fSpecular, fSubSurfaceBlend, fTranslucency - controls whether to apply the aforementioned effects. Normally, keep the first 3 at 1 and the latter 2 at 0
-* fAnimEmitMin, fAnimEmitSpeed - the minimum value for animated emission (set to 1 by default, disabling it) and the speed of animated emission
-* fAnimEmitWave, bUseWaveEmit - the latter enables wave emission, which reads the blue channel of the XM to make a "moving" emission effect, fAnimEmitWave is a count of how many waves should be sent in one cycle
-* fFurParam_uiUNorm - a set of four parameters that affect the application of fur based on the FurMap and FurVelocityMap bindings
-* fFilmThickness, fFilmIOR - the former applies the specular film to the areas specified by the red channel of the XM, while the latter determines the index of reflection for the film, changing how it reflects light (normally represented by a change of color in that section).
-* fRefraction_uiSNorm - applies refraction to the model based on the green channel of the XM map and the Panorama map
+* Emissive_color, Rim_Emissive_Blend, Rim_Emissive_Blur, Rim_Emissive_intensity - controls both emission brightness and emission color (use ratios to figure out exact colors if needed) of the rim emission (emission that only applies to the outline of the model)
+* DetailEmissive_Intensity, DetailEmissive_speed, DetailEmissive_Tile - controls for the DetailEmissive map, it should be noted that only DetailEmissive can utilize wave emission (as none of the other emissions have speed controls)
+* Metallic_Param, Translucency_Param/NoMap_Translucency_Param - controls whether to apply the aforementioned effects. Normally, keep the first at 1 and the latter 2 at 0
+* UseNRRT - whether or not the model is using a NRMR or NRRT texture, 0 for NRMR, 1 for NRRT
+* Fur_Tile, Fur_ColorBlend, Fur_velocity_intesity, Fur_edge_Blend - a set of four parameters that affect the application of fur based on the FurMap and FurVelocityMap bindings
+* Film_Thickness, Film_IOR - the former applies the specular film to the areas specified by the red channel of the FX, while the latter determines the index of reflection for the film, changing how it reflects light (normally represented by a change of color in that section).
+* FakeRefraction_Blend - applies refraction to the model based on the green channel of the FX map and the Panorama map
+* UseWEMI_RGBA_or_R - whether the WE_Emissive map should act as a secondary emission map or only carry weapon-related information. Note that there are three distinct states with this setting. 0 with an alpha channel in the texture applies the alpha channel as the singular channel effect. 0 with only RGB applies the entire image as the effect without any changes to color. 1 will just read the red channel as the singular channel.
 
-After you have made all of the changes you need, you are ready to save the mrl3. Press on the File button in the top left corner, and then hit Save. You are now ready to test your model in-game.
+After you have made all of the changes you need, you are ready to save the mdf2. Press on the File button in the top left corner, and then hit Save. You are now ready to test your model in-game.
 
 ![](https://i.imgur.com/rmKrDT6.jpg)
